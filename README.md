@@ -28,3 +28,7 @@ GameZone is a website where users can discover and manage games they want to pla
 4. Add the MongoDB connection in the .env file
 5. Run npm start
 6. Open http://localhost:3000 in your browser
+
+## Live Website
+
+https://gamezone-ajz9.onrender.com/games
