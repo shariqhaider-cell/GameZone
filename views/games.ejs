@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+    <p>All Games</p>
+    <p>Here are the games you can play.</p>
+    
+    <a href="/">Home</a>
+
+    <h2>Add a New Game</h2>
+
+    <form action="/games/add" method="POST">
+        <label for="name">Game Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="genre">Genre:</label>
+        <input type="text" id="genre" name="genre" required><br><br>
+
+        <label for="platform">Platform:</label>
+        <input type="text" id="platform" name="platform" required><br><br>
+
+        <label for="year"> Release Year:</label>
+        <input type="number" id="year" name="year" required><br><br>
+
+        <label for="image">Game Image URL:</label>
+        <input type="text" id="image" name="image"><br><br>
+
+        <button type="submit">Add Game</button>
+    </form>
+
+    <h2>Game List</h2>
+
+    <% games.forEach(function(game) { %>
+            <div class="game-card" style="background-image: url('<%= game.image %>');">
+                <h3><%= game.name %></h3>
+            <p>Genre: <%= game.genre %></p>
+            <p>Platform: <%= game.platform %></p>
+            <p>Year: <%= game.year %></p>
+            <a href="/games/edit/<%= game._id %>">Edit</a>
+            <form action="/games/delete/<%= game._id %>" method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this game?');">
+                <button type="submit">Delete</button>
+            </form>             
+        </div>
+    <% }); %>
+
+<%- include('partials/footer') %>
