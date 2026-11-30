@@ -37,4 +37,4 @@ GameZone is a website where users can discover and manage games they want to pla
 
 ## Live Website
 
-https://gamezone-ajz9.onrender.com/games
+https://gamezone-ajz9.onrender.com/
