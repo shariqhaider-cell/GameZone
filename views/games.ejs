@@ -48,7 +48,7 @@
             <p>Platform: <%= game.platform %></p>
             <p>Year: <%= game.year %></p>
 
-            <!-- These links allow users to edit or delete a game -->
+            <!-- These controls allow users to edit or remove a game -->
             <a href="/games/edit/<%= game._id %>">Edit</a>
             <form action="/games/delete/<%= game._id %>" method="POST"
                   onsubmit="return confirm('Are you sure you want to delete this game?');">
