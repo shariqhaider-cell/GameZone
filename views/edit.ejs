@@ -2,6 +2,7 @@
 
     <h2>Edit Game</h2>
 
+    <!-- This form will allow users to update an existing game -->
     <form action="/games/edit/<%= game._id %>" method="POST">
         <label>Game Name:</label>
         <input type="text" id="name" name="name" value="<%= game.name %>" required><br><br>
@@ -21,6 +22,7 @@
         <button type="submit">Update Game</button>
     </form>
 
+    <!-- This link takes users back to the game list -->
     <a href="/games">Back to Game List</a>
 
 

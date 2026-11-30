@@ -19,6 +19,12 @@ GameZone is a website where users can discover and manage games they want to pla
 - HTML
 - CSS 
 - JavaScript
+- Bootstrap
+
+## CSS and Styling
+
+- I made my own CSS in public/style.css to style the website.
+- Bootstrap CSS: https://getbootstrap.com/
 
 ## How to Run It
 

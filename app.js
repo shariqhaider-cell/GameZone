@@ -14,7 +14,7 @@ var gamesRouter = require('./routes/games');
 // This creates the Express app
 var app = express();
 
-// This connect to MongoDB
+// This connects to MongoDB
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.log(err));
@@ -59,5 +59,5 @@ app.listen(PORT, function() {
   console.log('GameZone is running on port ' + PORT);
 });
 
-// This makes the Express application available to other files
+// This exports the Express app
 module.exports = app;

@@ -1,3 +1,4 @@
+// This imports Express and the Game model 
 var express = require('express');
 var router = express.Router();
 var Game = require('../models/game');
@@ -29,7 +30,7 @@ router.post('/add', async function(req, res, next) {
   }
 });
 
-// This will Display the edit game page
+// This will display the edit game page
 router.get('/edit/:id', async function(req, res, next) {
   try {
     var game = await Game.findById(req.params.id);
@@ -67,4 +68,5 @@ router.post('/delete/:id', async function(req, res, next) {
 
 });
 
+// This lets app.js use the games routes
 module.exports = router;
