@@ -2,9 +2,11 @@
 var express = require('express');
 var router = express.Router();
 
-// Home page
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'GameZone' });
+  res.render('index', {
+    title: 'GameZone',
+    user: req.user || null
+  });
 });
 
 // This exports the routes 
