@@ -1,4 +1,4 @@
-// This imports the packages you need  
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -7,24 +7,32 @@ var logger = require('morgan');
 var mongoose = require('mongoose');
 require('dotenv').config();
 
-// This imports the routes you need
+var session = require('express-session');
+var passport = require('passport');
+require('./config/passport');
+
+// Import routes
 var indexRouter = require('./routes/index');
 var gamesRouter = require('./routes/games');
+var authRouter = require('./routes/auth');
 
-// This creates the Express app
+// Create Express app
 var app = express();
 
-// This connects to MongoDB
+// Connect to MongoDB
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.log(err));
+    .then(function() {
+        console.log('MongoDB connected');
+    })
+    .catch(function(err) {
+        console.log('MongoDB connection error:', err);
+    });
 
-
-// This sets up EJS as the view engine
+// Set up EJS
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
-// This sets up the middleware you need
+// Middleware
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -32,32 +40,41 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'node_modules')));
 
-// This connects the routes to the Express app
+// Session
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'gamezone-secret',
+    resave: false,
+    saveUninitialized: false
+}));
+
+// Passport authentication
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Routes
 app.use('/', indexRouter);
+app.use('/auth', authRouter);
 app.use('/games', gamesRouter);
 
-// catch 404 and forward to error handler
+// 404 error
 app.use(function(req, res, next) {
-  next(createError(404));
+    next(createError(404));
 });
 
-// error handler
+// Error handler
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
+    res.locals.message = err.message;
+    res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error');
+    res.status(err.status || 500);
+    res.render('error');
 });
 
-// This will start the GameZone website
+// Start server
 var PORT = process.env.PORT || 3000;
 
 app.listen(PORT, function() {
-  console.log('GameZone is running on port ' + PORT);
+    console.log('GameZone is running on port ' + PORT);
 });
 
-// This exports the Express app
 module.exports = app;
