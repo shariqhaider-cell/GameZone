@@ -1,69 +1,182 @@
 /* This is the main website style */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f6f9;
-    color: #333;
+    background-color: #101426;
+    color: #f1f5f9;
     margin: 0;
     padding: 30px;
 }
 
-/* Headings */
+/* Main heading */
 h1 {
-    color: #1e3a8a;
+    color: #a78bfa;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
 h2 {
-    color: #2563eb;
+    color: #c4b5fd;
+    margin-top: 25px;
+    margin-bottom: 18px;
 }
 
-/* Links */
+h3 {
+    color: white;
+    font-weight: bold;
+}
+
+/* Navigation links */
 a {
-    color: #2563eb;
+    color: #a78bfa;
     text-decoration: none;
-    margin-right: 10px;
+    margin-right: 15px;
 }
 
 a:hover {
-    text-decoration: underline;
+    color: #60a5fa;
 }
 
-/* Forms */
+/* Horizontal line */
+hr {
+    border-color: #374151;
+    margin: 20px 0;
+}
+
+/* Paragraphs */
+p {
+    color: #cbd5e1;
+}
+
+/* Form fields */
 input {
-    padding: 8px;
-    margin: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    background-color: #1e293b;
+    color: white;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #475569;
+    border-radius: 8px;
+}
+
+input:focus {
+    background-color: #1e293b;
+    color: white;
+    border-color: #8b5cf6;
+    outline: none;
 }
 
 /* Buttons */
-button {
-    background-color: #2563eb;
+button,
+.btn-primary {
+    background-color: #7c3aed;
     color: white;
-    padding: 9px 15px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover{
-    background-color: #1e40af;
-}
-
-/* Games sections */
-body > div {
-    background-color: white;
-    padding: 15px;
-    margin: 15px 0;
     border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+
+}
+    
+button:hover,
+.btn-primary:hover {
+    background-color: #6d28d9;
+    color:white;
 }
 
+/* Game cards */
 .game-card {
-    background-size: 100% 100%;
+    position: relative;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 8px;
+    background-color: #1e293b;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid #374151;
+    border-radius: 12px;
     min-height: 300px;
+    overflow: hidden;
+}
+
+/* This is for dark overlay for game card text */
+.game-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.45)
+    );
+}
+
+/* This will keep the text above the overlay */
+.game-card > * {
+    position: relative;
+}
+
+/* This will edit and delete links */
+.game-card a {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* Homepage welcome section */
+.home-hero {
+    text-align: center;
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    padding: 60px 30px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border: 1px solid #4c1d95;
+    border-radius: 18px;
+}
+
+/* This is the homepage heading */
+.home-hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+/* This is the homepage description */
+.home-hero p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* This is the homepage button */
+.home-hero .btn {
+    margin-top: 15px;
+    padding: 12px 25px;
+}
+
+/* This is for the mobile-friendly layout */
+@media (max-width: 760px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .game-card {
+        min-height: 250px;
+        padding: 18px;
+    }
+    
+    input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .home-hero {
+        padding: 35px 18px;
+    }
+
+    .home-hero h1 {
+        font-size: 30px;
+    }
+
 }
