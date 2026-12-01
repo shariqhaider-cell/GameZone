@@ -1,16 +1,35 @@
+
 <%- include('partials/header') %>
 
 <div class="container mt-5 home-hero">
-    <!-- This displays the welcome message -->
-     <h1>Welcome to GameZone!</h1>
-     
-     <p>Discover your next game!</p>
-     
-     <p>Find games you want to play and put them in one place.</p>
-     
-     <!-- This button takes users to the game page -->
-      <a href="/games" class="btn btn-primary">Discover Your Next Game!</a>
+    <h1>Welcome to GameZone!</h1>
 
+    <p>Discover your next game!</p>
+
+    <p>Find games you want to play and put them in one place.</p>
+
+    <a href="/games" class="btn btn-primary">
+        Discover Your Next Game!
+    </a>
+
+    <hr>
+
+    <% if (user) { %>
+        <h4>Welcome, <%= user.displayName %>!</h4>
+        <a href="/auth/logout" class="btn btn-danger">
+            Logout
+        </a>
+    <% } else { %>
+        <h4>Login to GameZone</h4>
+
+        <a href="/auth/google" class="btn btn-danger mb-2">
+            Login with Google
+        </a>
+
+        <a href="/auth/github" class="btn btn-dark mb-2">
+            Login with GitHub
+        </a>
+    <% } %>
 </div>
 
 <%- include('partials/footer') %>
